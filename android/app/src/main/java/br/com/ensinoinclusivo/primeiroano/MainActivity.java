@@ -60,4 +60,12 @@ public class MainActivity extends BridgeActivity {
             Log.e(TAG, "auto-pin", e);
         }
     }
+
+    /** Botão "voltar" do Android: volta para o menu do app em vez de sair. */
+    @Override
+    public void onBackPressed() {
+        if (this.bridge != null && this.bridge.getWebView() != null) {
+            this.bridge.getWebView().evaluateJavascript("window.onAndroidBack && window.onAndroidBack()", null);
+        }
+    }
 }

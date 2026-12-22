@@ -40,6 +40,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 #start small{font-size:13px;opacity:.85;max-width:760px}
 </style>
 <section id="start" class="screen on">
+  <div class="sbar"><button id="sUnpin">🔓 Desafixar tela</button><button id="sPin">📌 Fixar tela</button><button id="sAdult">⚙️ Adulto</button></div>
   <h1>Ensino Inclusivo 1º Ano</h1>
   <p>1. Nível de dificuldade</p>
   <div id="modes">
@@ -64,7 +65,11 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 .dots i{width:16px;height:16px;border-radius:50%;background:var(--soft);display:block;transition:background .3s}
 .dots i.f{background:var(--ok)}
 .rt{display:flex;gap:6px;align-items:center}
-#home{position:relative;background:#fff;box-shadow:0 4px 0 var(--soft)}#home svg{width:34px;height:34px;position:relative;z-index:1}
+.pnhead{display:flex;align-items:center;gap:12px}.pnhead h2{margin:0}.pnback{padding:10px 16px;border-radius:14px;background:#fff;font-size:16px;font-weight:800;color:var(--ink);box-shadow:0 3px 0 var(--soft);white-space:nowrap}
+.pinb{height:52px;padding:0 12px;border-radius:18px;background:#fff;font-size:15px;font-weight:800;color:var(--ink);box-shadow:0 4px 0 var(--soft);white-space:nowrap}.pinb[hidden]{display:none}
+@media(max-width:620px){.pinb .lb{display:none}.pinb{padding:0 10px}#home{padding:0 10px;font-size:16px}.lvl .dots{display:none}.bar{gap:6px}}
+.sbar{display:flex;gap:8px;justify-content:flex-end;width:100%;max-width:980px;flex-wrap:wrap}.sbar button{padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.92);font-size:15px;font-weight:800;color:var(--ink);box-shadow:0 3px 0 rgba(0,0,0,.12)}.sbar button[hidden]{display:none}
+#home{position:relative;background:#fff;box-shadow:0 4px 0 var(--soft);border-radius:18px;padding:0 16px;height:52px;font-size:19px;font-weight:800;color:var(--ink);white-space:nowrap}#home svg{width:34px;height:34px;position:relative;z-index:1}
 #homep{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#43A047 calc(var(--p,0)*1turn),transparent 0);opacity:.35}
 #homet{position:absolute;top:68px;left:50%;transform:translateX(-50%);font-size:12px;color:#7A6A50;background:#fff;padding:2px 8px;border-radius:10px;opacity:0;transition:opacity .2s;white-space:nowrap}#home.tip #homet{opacity:1}
 #adult{background:transparent;color:#B9A98E;font-size:13px}
@@ -104,6 +109,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 #cookb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}
 .ck{width:min(22vw,104px);border-radius:22px;background:#fff;box-shadow:0 5px 0 var(--soft);padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:4px}.ck svg,.ck>img{width:44px;height:44px}#cookr .ri img{width:22px;height:22px}.ck small{font-size:14px;font-weight:800;line-height:1.1;text-align:center;color:var(--ink)}
 .ck.big{width:min(28vw,150px)}.ck.big img{width:min(20vw,96px);height:min(20vw,96px)}.ck.big small{font-size:17px}.ck.blink{animation:blink .6s ease-in-out infinite}
+#cookback{background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--soft);padding:14px 22px;border-radius:18px;font-size:18px;font-weight:800}
 #cookok{background:var(--ok);color:#fff;box-shadow:0 5px 0 #1E7A40;padding:14px 28px;border-radius:18px;font-size:20px;font-weight:800}
 #art{display:none;width:min(94vw,560px)}#play.art #art{display:block}#play.art #opts,#play.art #pic,#play.art #hint{display:none}
 #artc svg,#artc canvas{width:100%;display:block;background:#fff;border-radius:28px;box-shadow:0 10px 0 var(--soft);touch-action:none}
@@ -217,7 +223,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
   <div class="bar">
     <button id="rep" class="rnd" aria-label="Ouvir de novo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="#fff"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
     <div class="lvl"><span id="lvt">Nível 1</span><span class="dots" id="dots"><i></i><i></i><i></i></span></div>
-    <div class="rt"><button id="home" class="rnd" aria-label="Voltar ao menu (segure)"><svg viewBox="0 0 24 24" fill="none" stroke="#7A6A50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg><b id="homep"></b><span id="homet">segure</span></button>
+    <div class="rt"><button id="home" aria-label="Voltar ao menu">⬅ Voltar</button><button id="pUnpin" class="pinb" aria-label="Desafixar tela">🔓<span class="lb"> Desafixar</span></button><button id="pPin" class="pinb" aria-label="Fixar tela">📌<span class="lb"> Fixar</span></button>
     <button id="adult" class="rnd" aria-label="Área do adulto (segure 2 segundos)">adulto</button></div>
   </div>
   <button id="pic" aria-label="Ouvir de novo"><img id="picimg" alt=""><span id="count"></span><span id="party"><img src="img/cel/1f389.webp" alt=""><img id="cel" alt=""></span></button>
@@ -225,7 +231,7 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
   <div id="word" aria-live="polite"></div>
   <p id="q"></p>
   <p id="hint" aria-live="polite"></p>
-  <div id="cook"><div id="cookr"></div><div id="cookc"></div><div id="cookb"></div><div class="artb"><button id="cookok">✓ Pronto</button></div></div>
+  <div id="cook"><div id="cookr"></div><div id="cookc"></div><div id="cookb"></div><div class="artb"><button id="cookback">⬅ Trocar comida</button><button id="cookok">✓ Pronto</button></div></div>
   <div id="art"><div id="artc"></div><div id="pal"></div><div class="artb"><button id="artBg">🪣 Pintar fundo</button><button id="artClr">🧽 Limpar</button><button id="artOk">✓ Pronto</button></div></div>
   <div id="trace"><svg id="tsvg" viewBox="-12 -12 124 144"><g id="tguide"></g><g id="tdone"></g><circle id="tdot" r="7"/><g id="tnum"></g></svg></div>
   <div id="opts"></div>
@@ -257,11 +263,11 @@ button:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
 <label for="stPin">PIN (4 a 6 números)</label><input id="stPin" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
 <label for="stPin2">Repita o PIN</label><input id="stPin2" type="password" inputmode="numeric" maxlength="6" autocomplete="off">
 <p id="stMsg" style="color:#C62828;margin:8px 0 0;min-height:20px"></p><div class="row"><button id="stOk" class="p">Salvar</button></div></div></div>
-<div id="pinov" class="ov" role="dialog"><div class="box"><h2 id="pintt">PIN</h2><div id="pindots"> </div><p id="pinmsg"></p><div id="pinpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="<">⌫</button><button data-k="0">0</button><button data-k="ok" class="p">OK</button></div><div class="row"><button data-k="x" onclick="this.closest('.ov').classList.remove('on')">Cancelar</button></div></div></div>
-<div id="tqstage" class="ov" role="dialog"><div class="box"><img id="tqimg" alt=""><h2 id="tqname"></h2><div class="row"><button id="tqrep">▶ Ouvir de novo</button><button class="p" onclick="this.closest('.ov').classList.remove('on')">⬅ Voltar</button></div></div></div>
+<div id="pinov" class="ov" role="dialog"><div class="box"><h2 id="pintt">PIN</h2><div id="pindots"> </div><p id="pinmsg"></p><div id="pinpad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="<">⌫</button><button data-k="0">0</button><button data-k="ok" class="p">OK</button></div><div class="row"><button data-k="x" onclick="this.closest('.ov').classList.remove('on')">⬅ Voltar</button></div></div></div>
+<div id="tqstage" class="ov" role="dialog"><div class="box"><button class="pnback" style="float:left" onclick="this.closest('.ov').classList.remove('on')">⬅ Voltar</button><img id="tqimg" alt="" style="clear:both;display:block;margin:0 auto"><h2 id="tqname"></h2><div class="row"><button id="tqrep">▶ Ouvir de novo</button><button class="p" onclick="this.closest('.ov').classList.remove('on')">⬅ Voltar</button></div></div></div>
 <div id="askn" class="ov" role="dialog"><div class="box"><h2>Qual é o nome da criança?</h2><p style="margin:0 0 8px">Para a atividade "Meu nome". Fica guardado só neste aparelho e dá para trocar depois na área do adulto.</p><input id="nmIn" maxlength="20" autocomplete="off" placeholder="Digite o nome"><div class="row"><button id="nmCancel">Voltar</button><button id="nmOk" class="p">Salvar e começar</button></div></div></div>
 <div id="panel" class="ov" role="dialog"><div class="box">
-  <h2>Área do adulto</h2>
+  <div class="pnhead"><button class="pnback" onclick="document.getElementById('panel').classList.remove('on')">⬅ Voltar</button><h2>Área do adulto</h2></div>
   <table><tbody id="stats"></tbody></table>
   <div class="row"><button id="lvdown">Nível −</button><button id="lvupb">Nível +</button></div>
   <label for="hm">Dica com a resposta</label><select id="hm"><option value="now">Super fácil: logo depois da pergunta</option><option value="10">Fácil: depois de 10 segundos</option><option value="20">Médio: depois de 20 segundos</option><option value="30">Difícil: depois de 30 segundos</option><option value="err">Só se errar</option></select>
@@ -1022,7 +1028,7 @@ async function artDone(){if(busy)return;busy=true;hush();const s=S();s.rounds++;
  await say(R.art==='col'?'Que desenho lindo! Você pintou muito bem!':'Que desenho lindo!');cel=(cel+1)%CEL.length;await snd(CEL[cel]);await sayPR(i);await wait(900);next()}
 function setupCook(my){
  const C=$('cookc'),B=$('cookb'),K=$('cookr');let food=null,list=[],rec=null,ri=0;
- const pickView=()=>{$('q').textContent='O que vamos cozinhar?';K.innerHTML='';$('cookok').style.display='none';C.innerHTML='';
+ const pickView=()=>{$('q').textContent='O que vamos cozinhar?';if($('cookback'))$('cookback').style.display='none';K.innerHTML='';$('cookok').style.display='none';C.innerHTML='';
   B.innerHTML=Object.keys(COOK).map(k=>'<button class="ck big" data-f="'+k+'"><img src="'+(COOK[k].img.includes('/')?COOK[k].img:IT[COOK[k].img][1])+'" alt=""><small>'+cap(COOK[k].n)+'</small></button>').join('')};
  const draw=()=>{C.innerHTML=cookSVG(food,list)};
  const lv=S().lv;
@@ -1030,7 +1036,7 @@ function setupCook(my){
   rec=null;ri=0;if(lv>1){const pool=shuffle(F.ings.filter(k=>!/^m_/.test(k)||F.kind==='cake'));rec=F.kind==='cake'?[pick(['m_choc','m_baun','m_mor']),...shuffle(F.ings.filter(k=>!/^m_/.test(k))).slice(0,lv===2?1:2).sort((x,y)=>F.ings.indexOf(x)-F.ings.indexOf(y))]:F.kind==='ice'?[pick(['chocolate','morango','creme','menta','uva']),...shuffle(['calda','granulado','cereja']).slice(0,lv===2?1:2).sort((x,y)=>F.ings.indexOf(x)-F.ings.indexOf(y))]:F.kind==='pizza'?['molho','mussarela',...shuffle(F.ings.slice(2)).slice(0,lv===2?1:2)]:pool.slice(0,lv===2?2:3)}
   K.innerHTML=rec?'<b>Receita:</b> '+rec.map((k,i)=>'<span class="ri" data-i="'+i+'">'+ingIcon(k)+ingName(k)+'</span>').join(''):'';
   B.innerHTML=F.ings.map(k=>'<button class="ck" data-k="'+k+'">'+ingIcon(k)+'<small>'+cap(ingName(k))+'</small></button>').join('');
-  $('cookok').style.display='';draw();
+  $('cookok').style.display='';$('cookback').style.display='';draw();
   B.querySelectorAll('[data-k]').forEach(bt=>bt.addEventListener('pointerdown',e=>{if(busy)return;e.preventDefault();unlock();const k=bt.dataset.k,x0=e.clientX,y0=e.clientY;let moved=false;
    const g=document.createElement('div');g.className='cghost';g.innerHTML=ingIcon(k);document.body.appendChild(g);const mv=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>8)moved=true;g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';const r=C.getBoundingClientRect();C.classList.toggle('over',ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom)};mv(e);
    const up=ev=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);g.remove();C.classList.remove('over');const r=C.getBoundingClientRect(),inside=ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom;if(inside||!moved)addIng(k);else{hush();say('Arraste até '+(food==='pizza'?'a ':'o ')+COOK[food].n+'.')}};
@@ -1058,7 +1064,7 @@ function setupCook(my){
   cel=(cel+1)%CEL.length;await snd(CEL[cel]);await sayPR(i);
   if(rec&&s.streak>=3){s.streak=0;if(s.lv<3){s.lv++;save();await levelUp()}else save()}
   await wait(900);next()};
- $('cookok').onclick=()=>done();
+ $('cookok').onclick=()=>done();$('cookback').onclick=()=>{if(busy)return;hush();food=null;$('cookback').style.display='none';pickView()};
  pickView();R.sayQ();
 }
 function setupArt(my){
@@ -1168,10 +1174,10 @@ $('pic').addEventListener('click',async()=>{unlock();if(busy)return;hush();jump(
 $('cel').addEventListener('click',e=>{e.stopPropagation();hush();say(cap($('cel').dataset.m||''))});
 $('opts').addEventListener('click',e=>{unlock();const b=e.target.closest('.opt');if(b)tap(b)});
 
-/* voltar ao menu: segurar 1,5 s */
-{const h=$('home');let t0=0,raf=0;const stop=()=>{cancelAnimationFrame(raf);h.style.setProperty('--p',0);if(t0&&Date.now()-t0<1500){h.classList.add('tip');setTimeout(()=>h.classList.remove('tip'),1500)}t0=0};
- const tick=()=>{const p=(Date.now()-t0)/1500;h.style.setProperty('--p',Math.min(p,1));if(p>=1){t0=0;h.style.setProperty('--p',0);hush();round++;busy=false;$('panel').classList.remove('on');$('play').classList.remove('on','drag','tracing');$('start').classList.add('on');return}raf=requestAnimationFrame(tick)};
- h.addEventListener('pointerdown',e=>{e.preventDefault();t0=Date.now();raf=requestAnimationFrame(tick)});['pointerup','pointerleave','pointercancel'].forEach(x=>h.addEventListener(x,stop));h.addEventListener('contextmenu',e=>e.preventDefault())}
+/* voltar ao menu */
+function goMenu(){hush();round++;busy=false;document.querySelectorAll('.ov.on').forEach(o=>{if(o.id!=='setup')o.classList.remove('on')});$('party').classList.remove('on');$('play').classList.remove('on','drag','tracing','art','cooking','pas');$('start').classList.add('on');pinBar()}
+$('home').addEventListener('click',()=>{unlock();goMenu()});
+window.onAndroidBack=()=>{const ov=[...document.querySelectorAll('.ov.on')].filter(o=>o.id!=='setup');if(ov.length){ov.forEach(o=>o.classList.remove('on'));return true}if($('play').classList.contains('on')){goMenu();return true}return true};
 try{if(window.parent!==window)$('simLink').style.display='none'}catch(e){}
 $('vol').addEventListener('input',e=>{VOL=+e.target.value/100;try{localStorage.setItem('ei1-vol',VOL)}catch(_){}});$('vol').addEventListener('change',()=>{unlock();snd('bong')});
 /* PIN, configuração inicial e fixar tela */
@@ -1185,13 +1191,19 @@ const isPinned=()=>{try{return AND()&&window.AndroidScreenPinning.isPinned()}cat
 function askPin(title,check,ok){const o=$('pinov');let v='';$('pintt').textContent=title;$('pinmsg').textContent='';
  const show=()=>{$('pindots').textContent=v.replace(/./g,'●')||' '};show();o.classList.add('on');
  $('pinpad').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(k==='x'){o.classList.remove('on');return}if(k==='<'){v=v.slice(0,-1);show();return}if(k==='ok'){if(check(v)){o.classList.remove('on');ok(v)}else{$('pinmsg').textContent='PIN errado. Tente de novo.';v='';show()}return}if(v.length<6){v+=k;show()}}}
-function pinUI(){const a=AND();$('pinst').textContent=a?(isPinned()?'Tela fixada.':'Tela desafixada.'):'Fixar tela só funciona no app instalado no Android.';$('pinfix').disabled=!a;$('pinunfix').disabled=!a}
+function pinBar(){const a=AND(),p=isPinned();$('sUnpin').hidden=$('pUnpin').hidden=!(a&&p);$('sPin').hidden=$('pPin').hidden=!(a&&!p)}
+function pinUI(){pinBar();const a=AND();$('pinst').textContent=a?(isPinned()?'Tela fixada.':'Tela desafixada.'):'Fixar tela só funciona no app instalado no Android.';$('pinfix').disabled=!a;$('pinunfix').disabled=!a}
 function setupFirst(){if(getPin())return;$('setup').classList.add('on');$('stNome').value=NOME();
  $('stOk').onclick=()=>{const p=$('stPin').value.trim(),p2=$('stPin2').value.trim();if(!/^\d{4,6}$/.test(p)){$('stMsg').textContent='O PIN precisa ter de 4 a 6 números.';return}if(p!==p2){$('stMsg').textContent='Os dois PINs estão diferentes.';return}
   setPin(p);setNome($('stNome').value);$('setup').classList.remove('on');pinScreen()}}
 setTimeout(()=>{setupFirst();if(getPin())pinScreen()},300);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&getPin())pinScreen()});
 $('pinfix').addEventListener('click',()=>{pinScreen();setTimeout(pinUI,600)});
+$('sUnpin').addEventListener('click',()=>askPin('Digite o PIN para desafixar a tela',p=>p===getPin(),()=>{unpinScreen();setTimeout(pinBar,600)}));
+$('sPin').addEventListener('click',()=>{pinScreen();setTimeout(pinBar,600)});
+$('pUnpin').addEventListener('click',()=>$('sUnpin').click());$('pPin').addEventListener('click',()=>$('sPin').click());pinBar();
+$('sAdult').addEventListener('click',()=>askPin('Digite o PIN do adulto',p=>p===getPin(),()=>{stats();pinUI();$('panel').classList.add('on')}));
+setInterval(pinBar,2000);
 $('pinunfix').addEventListener('click',()=>{unpinScreen();setTimeout(pinUI,600)});
 $('pinchg').addEventListener('click',()=>{askPin('Digite o novo PIN (4 a 6 números)',p=>/^\d{4,6}$/.test(p),p1=>{askPin('Digite o novo PIN de novo',p=>p===p1,()=>{setPin(p1);$('pinst').textContent='PIN trocado.'})})});
 /* adulto */
