@@ -1,6 +1,6 @@
 {
   "appId": "br.com.ensinoinclusivo.primeiroano",
-  "appName": "Ensino Inclusivo 1º Ano",
+  "appName": "Ensino Inclusivo",
   "webDir": "www",
   "server": {
     "androidScheme": "https"

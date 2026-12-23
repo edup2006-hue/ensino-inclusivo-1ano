@@ -10,8 +10,8 @@ import com.getcapacitor.BridgeActivity;
 
 /**
  * Fixar tela (Android "fixar app" / lock task).
- * - O app se fixa sozinho ao abrir e sempre que volta para a frente (onResume).
- * - O JavaScript chama AndroidScreenPinning.unpinScreen() depois que o adulto digita o PIN.
+ * - O app NÃO se fixa sozinho: fixar e desafixar são manuais.
+ * - O JavaScript chama pinScreen()/unpinScreen() só depois que o adulto digita o PIN.
  */
 public class MainActivity extends BridgeActivity {
 
@@ -47,17 +47,6 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         if (this.bridge != null && this.bridge.getWebView() != null) {
             this.bridge.getWebView().addJavascriptInterface(new ScreenPinningBridge(), "AndroidScreenPinning");
-        }
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        // Fixa automaticamente ao abrir o app e ao voltar depois de minimizar.
-        try {
-            if (!new ScreenPinningBridge().isPinned()) startLockTask();
-        } catch (Exception e) {
-            Log.e(TAG, "auto-pin", e);
         }
     }
 

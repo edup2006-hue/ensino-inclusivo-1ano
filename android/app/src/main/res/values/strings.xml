@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Ensino Inclusivo 1º Ano</string>
-    <string name="title_activity_main">Ensino Inclusivo 1º Ano</string>
+    <string name="app_name">Ensino Inclusivo</string>
+    <string name="title_activity_main">Ensino Inclusivo</string>
     <string name="package_name">br.com.ensinoinclusivo.primeiroano</string>
     <string name="custom_url_scheme">br.com.ensinoinclusivo.primeiroano</string>
 </resources>
