@@ -45,3 +45,7 @@ Os arquivos do app ficam em `android/app/src/main/assets/public/` (index.html, i
 - Nome do app: **Ensino Inclusivo**.
 - Novo grupo **🎄 Natal**: Natal toque e ouça (Natal, Papai Noel e renas, Comidas de Natal, Inverno), Montar a árvore (arrastar enfeites, luzinhas piscando, surpresa) e Abrir presentes (111 surpresas sem repetir), com músicas de Natal de domínio público tocadas pelo próprio aparelho.
 - A tela não é mais fixada automaticamente; fixar e desafixar pedem o PIN.
+
+## Novidades da versão 1.3
+- Telas de Natal ajustadas para celular (abas legíveis, figuras em 2 colunas, árvore e presentes cabem na tela, bandeja de enfeites deslizante).
+- Luzinhas do pinheiro piscam mesmo com a opção "Remover animações" do Android ligada.
